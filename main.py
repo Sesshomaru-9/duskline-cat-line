@@ -7,6 +7,8 @@ Writes nothing into the repository.
 
 import os
 
+MAX_LINE_CHARS = 200
+
 LINE = (
     "My orange tabby Yeyen, white paws and pink nose, audits every "
     "grocery bag like customs, then naps on my laptop on the warmest key."
@@ -20,9 +22,11 @@ def normalize(line: str) -> str:
 
 def main() -> None:
     line = normalize(LINE)
-    # Validate the entry before writing: exactly one line, max 200 chars,
-    # no newline inside, and the output file gets exactly one trailing newline.
-    assert len(line) <= 200, f"line too long: {len(line)} chars"
+    # Validate the entry before writing: non-empty, exactly one line,
+    # max MAX_LINE_CHARS chars, no newline inside, and the output file
+    # gets exactly one trailing newline.
+    assert line, "line must not be empty"
+    assert len(line) <= MAX_LINE_CHARS, f"line too long: {len(line)} chars"
     assert "\n" not in line, "line must not contain a newline"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if not out_dir:
